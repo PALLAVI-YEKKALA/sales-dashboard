@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Analytics Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>Sales Analytics <span>Pro</span></h1>
+            <p>Real-time insights and business intelligence</p>
+        </header>
+
+        <main id="app-content">
+            <div class="loader-container" id="loader-container">
+                <div class="loader" id="loader"></div>
+            </div>
+            
+            <div class="dashboard-grid hidden" id="dashboard">
+                <!-- KPIs -->
+                <div class="kpi-cards">
+                    <div class="card glass hover-effect">
+                        <div class="card-icon blue"></div>
+                        <h3>Total Sales</h3>
+                        <p class="value" id="total-sales">₹-</p>
+                    </div>
+                    <div class="card glass hover-effect">
+                        <div class="card-icon green"></div>
+                        <h3>Total Profit</h3>
+                        <p class="value" id="total-profit">₹-</p>
+                    </div>
+                    <div class="card glass hover-effect">
+                        <div class="card-icon purple"></div>
+                        <h3>Avg Order Value</h3>
+                        <p class="value" id="avg-order-value">₹-</p>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="main-row">
+                    <!-- Chart -->
+                    <div class="chart-container glass hover-effect">
+                        <h2>Revenue Trend</h2>
+                        <div class="canvas-wrapper">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Highlights -->
+                    <div class="highlights-container">
+                        <div class="card highlight-card glass hover-effect">
+                            <h3>🥇 Top Product</h3>
+                            <p class="highlight-value" id="top-product-name">-</p>
+                            <p class="highlight-sub" id="top-product-rev">₹-</p>
+                        </div>
+                        <div class="card highlight-card glass hover-effect">
+                            <h3>🌍 Best Region</h3>
+                            <p class="highlight-value" id="best-region-name">-</p>
+                            <p class="highlight-sub" id="best-region-rev">₹-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Charts -->
+                <div class="secondary-charts">
+                    <div class="chart-container glass hover-effect">
+                        <h2>Sales by Region</h2>
+                        <div class="canvas-wrapper">
+                            <canvas id="regionChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container glass hover-effect">
+                        <h2>Sales by Category</h2>
+                        <div class="canvas-wrapper pie-wrapper">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Products Chart -->
+                <div class="chart-container glass hover-effect" style="margin-top: -0.5rem; margin-bottom: 0.5rem;">
+                    <h2>Top 5 Products</h2>
+                    <div class="canvas-wrapper" style="min-height: 350px;">
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Orders Table -->
+                <div class="table-container glass hover-effect">
+                    <h2>Recent Orders</h2>
+                    <table id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Region</th>
+                                <th>Sales</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
